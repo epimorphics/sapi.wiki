@@ -19,9 +19,7 @@ Compared to dsapi it is intended for customer visible APIs, including the option
 
 ## Design notes
 
-   * [[Query model]] - requests, query semi-abstraction
-   * [[Viewing model]]
-   * [[Processing pipeline]]
+   * [[Data model]]
+   * [[Query model]]
    * [[Configuration]]
    * [[Asynchronous queries]]
-

@@ -26,7 +26,7 @@ For code-based configurations the calling code can simply name the query templat
 
 For a list endpoint the URL indicates a logical list of resources defined by some base query. The base query may be fixed or may be a template that's instantiated by path or query parameters.
 
-**Filters:** These take the form `p=[v1,...vn]`, which means that the set of results will be filtered to just those that have a value `vi` for the *field* `p`. Here the string `p` corresponds to the column name in a CSV result or a key in a JSON result (much like a shortname in Elda). Though it may be a key for a nested JSON object, not necessarily the root object. Elda-style chained field names `p.r.s` can be used.
+**Filters:** These take the form `p=[v1,...vn]`, which means that the set of results will be filtered to just those that have a value `vi` for the *field* `p`. Here the string `p` corresponds to the column name in a CSV result or a key in a JSON result (much like a shortname in Elda). Though it may be a key in a nested JSON object, not necessarily the root object. Elda-style chained field names `p.r.s` can be used??
 
 **Custom filters:** The calling code can intercept filter style queries to apply different semantics.
 
@@ -36,17 +36,12 @@ For a list endpoint the URL indicates a logical list of resources defined by som
 
 **Paging:** By default result lists are not paged. An endpoint can specify a soft limit (page limit if the query specifies no limit) and hard limit (absolute maximum) on the number of results, but with no such specification then queries are unbounded. A query can limit the number of results (overriding any soft limit) using `_limit=x`. It can also request results start at `y` onwards using `_offset=y` but there is no notion of a page size or page number.
 
-**Sort:** 
-sort
+**Sort:** Results can be sorted by a field using `_sort=[+-p]`. The calling application may define a default sort and may have custom sort keys that don't match field names if it so wishes.
 
-view
+**Views:** An list endpoing can specify different views over the same base query. The view should normally just affect which sub-tree of the resources that is send on to the client. These are indicated in the query by `_view=v` where `v` is some view name defined by the application.
 
-paging
+**Value mapping:** The values in a filter query are mapped to typed values based on either annotations in the *ViewMap* or by syntax. If the ViewMap specifies a type for a field then the value string is mapped to that type. Otherwise a set of regular expressions are used to identify typed values (dates and date times, numbers, booleans). Turtle syntax lang-tagged literals and explicitly typed literals are allows (maybe).
 
-value mapping
+## Content negotiation
 
-conneg
-
-text
-
-geo
+All endpoints support content negotation and selection of content type by ".suffix". The suffix mapping is defined by a filter configuration in the calling application.
