@@ -18,5 +18,6 @@ This is a complete restructuring of the initial sapi design. It supports all the
    * [[Query model]] - requests, query semi-abstraction
    * [[Viewing model]]
    * [[Processing pipeline]]
+   * [[Configuration]]
    * [[Asynchronous queries]]
 
