@@ -1,4 +1,4 @@
-# Simple API v.2
+# Streaming API v.2
 
 *Under development.*
 
