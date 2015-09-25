@@ -21,5 +21,5 @@ Compared to dsapi it is intended for customer visible APIs, including the option
 
    * [[Data model]]
    * [[Query model]]
-   * [[Configuration]]
+   * [[Configuration design]]
    * [[Asynchronous queries]]
