@@ -1,27 +1,92 @@
-## Endpoint specifications
+An API comprises a set of *endpoints* (which may be *list* or *item* endpoints). These are configured through a mix of JAX RS resource classes and configuration files.
 
-To define an endpoint we need:
+The configuration files define the main attributes of an endpoint:
 
-   * URL pattern it is bound to
-   * whether an item or a list endpoint
-   * base query or template (if template then need parameter binding information)
-   * ViewMap defining view to extract and JSON render (optional for item endpoints)
-   * optional soft/hard result length limits
+   * type
+   * associated query
+   * views defining a projection of the matching resources to return (required for list endpoints but optional for item endpoints)
+   * optional additional constraints such as soft/hard result length limit
 
-## Configuration files
+The binding of an endpoint to a specific URL pattern can be done through a JAX RS resource or by means of a `url` attribute within the configuration file. The ability to define the binding in configuration files makes it possible to dynamically add endpoints and to reuse an single API war for multiple configurations (in a similar style to Elda). The ability to perform the binding in code makes it possible to customize the API by transforming the request parameters, or query.
 
-The appbase configuration defines an area from which configuration files can be (dynamically) loaded. This can include from within the war file.
+## Configuration area
+
+The appbase configuration defines an area from which configuration files can be (dynamically) loaded. This can be defined as some external configuration point or can reference a folder within the war. During development the dynamic loading allows modification of configuration files within the war without having to restart a container.
 
 The configuration files can be JSON or YAML, for YAML then multiple "documents" in one file are supported.
 
-A configuration document can define:
+A configuration document can define a single endpoint or a named view (`ViewMap`) which can then be reused across endpoints.
 
-   * a named ViewMap that can be reused
-   * a named query template that can be reused
-   * an endpoint with either in-line or named references to query templates and ViewMap
+## Endpoint configuration file
 
-## Programmatic 
+An endpoint specification is a JSON object with the following fields:
 
-The sapi library can be used directly from code not needing any configuration files, can configured with zero code mix and match.
+Name | Purpose
+---|---
+`name` | Identifier for the endpoint can be used for programmatic look up
+`type` | Either `list` or `item`
+`prefixes` | Optional set of prefix/URI bindings which are in addition to the global prefix set defined in the API configuration. The value of this field should be a JSON object where the field name is the prefix and the value is a string giving the URI expansion of that prefix
+`query` | For SPARQL-based list endpoints this is a fragment of a SPARQL query that binds `?id` to the desired matching resources
+`queryTemplate` | Not yet implemented
+`view` | Defines the default view, either a string identifying a view defined elsewhere or an in-line view specification, equivalent to specify a view called `default` within the `views` object
+`views` | A JSON object which maps view names to view specifications (which in turn may be identifiers or in-line), optional
+`limit` | Optional limit on the maximum number of results that can be returned from this endpoint
+`softLimit` | Optional default limit on the number of results that can be returned for use when the query does not specify a limit.
 
-For programmatic access then define a Jersey resource, capture the RequestParameters processing as much as desired, and then invoke the endpoint machinery. Can pass in ViewMap and query templates as either references to named configurations or inline data structures.
+## View specification
+
+A view defines a tree-shaped projection of those properties and values to be extracted from resources that match the query.
+
+A view is encoded using an array of entries, each of which specifies an RDF property, its corresponding name in JSON/CSV serializations and some optional metadata.
+
+The simplest entry is a string given the RDF Property (normally in prefixed form). In this case the corresponding JSON name will be the localname part of the property.
+
+The alternative entry is a JSON object with the following fields:
+
+Name | Meaning | Default
+---|---|---
+`prop` | The RDF property, normally in prefixed form
+`name` | Shortname to use in serializations and queries | localname of the property
+`optional` | Boolean flat to indicate the property is optional within the view | false
+`multi` | The property is multivalued and should be returned as an array if there are only zero or one values present | false
+`filterable` | The property may be referred to in filter expressions | true
+`type` | The datatype for values of this property, normally in prefixed form, can be `rdf:PlainLiteral` or `rdfs:Resource` as well as `xsd:xxx` | Value is inferred from syntax as one of string, number, dateTime or date
+`comment` | Descriptive comment for the property used in generated documentation, not needed if this is already given in a matching ontology but can be useful to explain view-specific aspects
+`nested` | Indicates that value of this property will be a resource and defines a sub-view to be applied to that resource.
+
+## Example
+
+Putting these together an example endpoint specification is:
+
+```
+name      : listTest2
+type      : list
+query     : "?id a skos:Concept ."
+views :
+  default :
+    - "rdfs:label"
+    - "skos:notation"
+    - "eg:group"
+    - prop : "skos:narrower"
+      optional : true
+      nested :
+        - "rdfs:label"
+        - "skos:notation"
+        - "eg:group"
+  compact : compactView
+```
+
+This defines a single endpoint with two views a default one (given inline) and a `compact` one (given by some other view specification file). The default view has four top level properties, one of which (`skos:narrower`) is optional expands to a nested view. 
+
+## View file
+
+As well as defining views in-line in an endpoint specification then a reusable named view can be given in a separate file (or separate JSON document within the same YAML file). For example:
+
+```
+name: compactView
+type: view
+view :
+    - "rdfs:label"
+    - "skos:notation"
+    - "eg:group"
+```
