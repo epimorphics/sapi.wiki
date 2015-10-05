@@ -17,9 +17,12 @@ Compared to Elda it is designed to be more scalable, and more flexible (use from
 
 Compared to dsapi it is intended for customer visible APIs, including the option of API-is-the-UI rendering, whereas dsapi is intended for backend use. It is also neutral on the data model (doesn't assume a cube like structure) so provides less richness of query out of the box but gains flexibility in return. 
 
+## Configuration and use
+
+   * [[Query model]]
+   * [[Endpoint configuration]]
+
 ## Design notes
 
    * [[Data model]]
-   * [[Query model]]
-   * [[Configuration design]]
    * [[Asynchronous queries]]
