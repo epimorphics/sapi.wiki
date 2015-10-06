@@ -2,7 +2,7 @@
 
 Request an asynchronous query with parameter `_async`.
 
-The query will be queued for future execution. Queue mechanism pluggable. Plugins for local in-process queue and for AWS SQS.
+The query will be queued for future execution. Queue mechanism pluggable (QueueManager). Plugins for local in-process queue and for AWS SQS.
 
 The response is a redirect to a status page such as  `/async/{id}`.
 
