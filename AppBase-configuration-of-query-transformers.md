@@ -25,6 +25,8 @@ Then
 
 creates the `apptransforms` component and initialises it with the
 GeoQuery transform that targets the JenxText implementation.
+The name `apptransforms` is fixed (to allow the `SparqlEndpointSpec`
+to find the transform names from the transform component.)
 
 This sets the default GeoQuery transform for all components of this app.
 To change the transform for a particular app, add a `transform`
