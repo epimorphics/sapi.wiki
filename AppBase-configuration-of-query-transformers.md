@@ -42,7 +42,7 @@ To configure a geoquery in an endpoint spec, rather than using the
         name : "withinCircle"
         values : [60.1, 19.2, 11.0]
 
-
+Change the name and values as appropriate for the query.
 
 
 
