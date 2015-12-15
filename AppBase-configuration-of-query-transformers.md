@@ -32,6 +32,21 @@ This sets the default GeoQuery transform for all components of this app.
 To change the transform for a particular app, add a `transform`
 property to the endpoint spec with the transform name as its value.
 
+# geoqueries
+
+To configure a geoquery in an endpoint spec, rather than using the
+`query` member use geoquery eg:
+
+    geoquery : 
+        var : "id"
+        name : "withinCircle"
+        values : [60.1, 19.2, 11.0]
+
+
+
+
+
+
 
 
 
