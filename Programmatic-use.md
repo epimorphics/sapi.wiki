@@ -75,3 +75,20 @@ To customize the query preparation stage then expand and modify `call.getResults
     }
 ```
 
+So a full expansion is:
+
+```
+    Request request = getRequest();
+    // embelish request
+    Call call = new Call(getAPI(), endpointName, request);
+    QueryBuilder builder = call.getQueryBuilder();
+    // additional query preparation
+    Query query = builder.build();
+    ResultOrStream result = null;
+    if (query instanceof ListQuery) {
+        result = getAPI().getSource().query((ListQuery)query, this);
+    } else {
+        result = getAPI().getSource().query((ItemQuery)query, this);
+    }
+    return respondWith(result);
+```
