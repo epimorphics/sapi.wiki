@@ -48,11 +48,11 @@ Name | Meaning | Default
 `prop` | The RDF property, normally in prefixed form
 `name` | Shortname to use in serializations and queries | localname of the property
 `optional` | Boolean flag to indicate the property is optional within the view | false
-`multi` | Indicates the property is multivalued and should be returned as an array if there are only zero or one values present | false
+`multi` | Indicates the property is multivalued and should be returned as an array even if there is no value or a single value present | false
 `filterable` | Indicates the property may be referred to in filter expressions | true
 `type` | The datatype for values of this property, normally in prefixed form, can be `rdf:PlainLiteral` or `rdfs:Resource` as well as `xsd:xxx` | Otherwise the value's type is inferred from syntax as being one of string, number, dateTime or date
 `comment` | Descriptive comment for the property used in generated documentation, not needed if this is already given in a matching ontology but can be useful to explain view-specific aspects
-`nested` | Indicates that value of this property will be a resource and defines a sub-view to be applied to that resource.
+`nested` | Indicates that the value of this property will be a resource and defines a sub-view to be applied to that resource.
 
 ## Example
 
