@@ -7,7 +7,7 @@ The configuration files define the main attributes of an endpoint:
    * views defining a projection of the matching resources to return (required for list endpoints but optional for item endpoints)
    * optional additional constraints such as soft/hard result length limit
 
-The binding of an endpoint to a specific URL pattern can be done through a JAX RS resource or by means of a `url` attribute within the configuration file. The ability to define the binding in configuration files makes it possible to dynamically add endpoints and to reuse an single API war for multiple configurations (in a similar style to Elda). The ability to perform the binding in code makes it possible to customize the API by transforming the request parameters, or query.
+The binding of an endpoint to a specific URL pattern can be done through a JAX RS resource or by means of a `url` attribute within the configuration file. The ability to define the binding in configuration files makes it possible to dynamically add endpoints and to reuse a single API war for multiple configurations (in a similar style to Elda). The ability to perform the binding in code makes it possible to customize the API by transforming the request parameters, or query.
 
 ## Configuration area
 
@@ -27,7 +27,7 @@ Name | Purpose
 `type` | Either `list` or `item`
 `prefixes` | Optional set of prefix/URI bindings which are in addition to the global prefix set defined in the API configuration. The value of this field should be a JSON object where the field name is the prefix and the value is a string giving the URI expansion of that prefix
 `query` | For SPARQL-based list endpoints this is a fragment of a SPARQL query that binds `?id` to the desired matching resources
-`queryTemplate` | Not yet implemented
+`queryTemplate` | A complete SPARQL query which can contain injection points `$__graphPattern` `$_graphPatternEarly` `$_graphPatternLater` `$_sort` `$_modifiers`
 `view` | Defines the default view, either a string identifying a view defined elsewhere or an in-line view specification, equivalent to specify a view called `default` within the `views` object
 `views` | A JSON object which maps view names to view specifications (which in turn may be identifiers or in-line), optional
 `limit` | Optional limit on the maximum number of results that can be returned from this endpoint
