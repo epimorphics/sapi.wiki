@@ -54,6 +54,7 @@ Name | Meaning | Default
 `type` | The datatype for values of this property, normally in prefixed form, can be `rdf:PlainLiteral` or `rdfs:Resource` as well as `xsd:xxx` | Otherwise the value's type is inferred from syntax as being one of string, number, dateTime or date
 `comment` | Descriptive comment for the property used in generated documentation, not needed if this is already given in a matching ontology but can be useful to explain view-specific aspects
 `nested` | Indicates that the value of this property will be a resource and defines a sub-view to be applied to that resource.
+`valueBase` | Provides a base URI that allows properties of type Resource to be filtered by localname only
 
 ## Example
 
