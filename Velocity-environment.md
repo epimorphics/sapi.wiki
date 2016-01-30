@@ -21,7 +21,7 @@ The `WResult` wrapper provides access to a result row as either RDF, JSON or raw
 Operation | Type 
 ---|---|---
 `asRDF()` | `RDFNodeWrapper`|
-`asJSON()` | `WJSONObject`
+`asJson()` | `WJSONObject`
 `asResult()` | `Result` - may be a `TreeResult` or `RDFResult`
 
 The `WJSONObject` wrapper is a `Map<String, Object>` convenient for scripting with some additional convenience methods:
