@@ -33,6 +33,7 @@ Name | Purpose
 `views` | A JSON object which maps view names (which can be requested with the `_view` parameter) to view specifications (which in turn may be identifiers or in-line), optional
 `limit` | Optional hard limit on the maximum number of results that can be returned from this endpoint
 `softLimit` | Optional default limit on the number of results that can be returned for use when the query does not specify a limit.
+`template` | Name of a velocity template to use to render results to HTML
 `textSearch` | Optional setting for text search. Can be a boolean (where false means no text search on this endpoint) or a string giving the variable to search on (using when filtering on associated resources instead of the root). Requires the `SearchRequestProcessor` to be configured to in order to take effect.
 `geoSearch` | Optional setting for geo search. Can be a boolean (where true defaults to a `withinBox` search of the root resource) or an object with fields `parameter` (the variable to search on, default is `id`) and `algorithm` (the geo filter algorithm to use, default is `withinBox`). Requires the `GeoRequestProcessor` to be configured to in order to take effect.
 
