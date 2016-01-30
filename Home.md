@@ -23,6 +23,7 @@ Compared to dsapi it is intended for customer visible APIs, including the option
    * [[Endpoint configuration]]
    * Appbase configuration - TODO
    * [[Programmatic use]]
+   * [[Velocity environment]]
 
 ## Design notes
 
