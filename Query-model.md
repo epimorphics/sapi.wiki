@@ -26,7 +26,7 @@ For code-based configurations the calling code can simply name the query templat
 
 For a list endpoint the URL indicates a logical list of resources defined by some base query. The base query may be fixed or may be a template that's instantiated by path or query parameters.
 
-**Filters:** These take the form `p=[v1,...vn]`, which means that the set of results will be filtered to just those that have a value `vi` for the *field* `p`. Here the string `p` corresponds to the column name in a CSV result or a key in a JSON result (much like a shortname in Elda). Though it may be a key in a nested JSON object, not necessarily the root object. Elda-style chained field names `p.r.s` can be used??
+**Filters:** These take the form `p=[v1,...vn]`, which means that the set of results will be filtered to just those that have a value `vi` for the *field* `p`. Here the string `p` corresponds to the column name in a CSV result or a key in a JSON result (much like a shortname in Elda). Though it may be a key in a nested JSON object, not necessarily the root object. Elda-style chained field names `p.r.s` can be used. A filter value of `*` will match anything (so no filtering takes place).
 
 **Custom filters:** The calling code can intercept filter style queries to apply different semantics.
 
