@@ -34,8 +34,9 @@ Name | Purpose
 `limit` | Optional hard limit on the maximum number of results that can be returned from this endpoint
 `softLimit` | Optional default limit on the number of results that can be returned for use when the query does not specify a limit.
 `template` | Name of a velocity template to use to render results to HTML
-`textSearch` | Optional setting for text search. Can be a boolean (where false means no text search on this endpoint) or a string giving the variable to search on (using when filtering on associated resources instead of the root). Requires the `SearchRequestProcessor` to be configured to in order to take effect.
+`textSearch` | Optional setting for text search. Can be a boolean (where false means no text search on this endpoint) or a string giving the variable to search on (using when filtering on associated resources instead of the root). Requires the `SearchRequestProcessor` to be configured in order to take effect.
 `geoSearch` | Optional setting for geo search. Can be a boolean (where true defaults to a `withinBox` search of the root resource) or an object with fields `parameter` (the variable to search on, default is `id`) and `algorithm` (the geo filter algorithm to use, default is `withinBox`). Requires the `GeoRequestProcessor` to be configured to in order to take effect.
+`itemName` | Optional name for the type which can be used in documentation templates. Useful for things like rdfs:label which can come up multiple times in the same view so the documentation can say "the label of the foo" instead of the "the label of the item"
 
 ## View specification
 
