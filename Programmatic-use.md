@@ -43,39 +43,16 @@ public class DefaultHandler extends EndpointsBase {
 
 ```
     @GET
-    @Produces({MediaType.APPLICATION_JSON, FULL_MEDIA_TYPE_TURTLE, FULL_MEDIA_TYPE_CSV, MediaType.TEXT_HTML})
-    public Response listNested() {
-        return listResponse( getRequest(), "listTest2");
+    public Response getList() {
+        Call call = getCall("endpoint");
+        // custom preparation 
+        return respondWith( call.getResults() );
     }
 ```
 
-The `getRequest()` helper method handles the *request* step by instantiating a `Request` object using the full `uriInfo` from the JAX RS call. Programmatic endpoints could perform *request embellishment* at this stage.
+The `call` contains the request, the named endpoint (or the dynamically configured one that matches this URL if you don't given a name). This is enough to support custom processing of the query parameters and customization of the query by using `call.getQueryBuilder()`, manipulating the query builder and then inserting back using `call.setQueryBuilder()`.
 
-The `listResponse` helper is an abbreviation for the sequence:
-
-```  
-    Call call = new Call(getAPI(), endpointName, request);
-    return respondWith( call.getResults() );
-```
-
-The first line performs *call setup*.
-
-The `respondWith` helper injects a configurable maxAge cache control header into the response.
-
-A programmatic endpoint could manage it's own cache headers.
-
-To customize the query preparation stage then expand and modify `call.getResults()` this is just:
-
-```
-    Query query = getQueryBuilder().build();
-    if (query instanceof ListQuery) {
-        return getAPI().getSource().query((ListQuery)query, this);
-    } else {
-        return getAPI().getSource().query((ItemQuery)query, this);
-    }
-```
-
-So a full expansion is:
+For full control then the expanded version of the above method body is:
 
 ```
     Request request = getRequest();
@@ -92,3 +69,5 @@ So a full expansion is:
     }
     return respondWith(result);
 ```
+
+
