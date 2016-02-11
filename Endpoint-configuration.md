@@ -28,7 +28,7 @@ Name | Purpose
 `prefixes` | Optional set of prefix/URI bindings which are in addition to the global prefix set defined in the API configuration. The value of this field should be a JSON object where the field name is the prefix and the value is a string giving the URI expansion of that prefix
 `url` | URL of the endpoint, relative to base context. Not relevant/needed for programmatic endpoints
 `baseQuery` | For SPARQL-based list endpoints this is a fragment of a SPARQL query that binds `?id` to the desired matching resources
-`query` | A complete SPARQL query which can contain injection points `$__graphPattern` `$_graphPatternEarly` `$_graphPatternLater` `$_sort` `$_modifiers`
+`query` | A complete SPARQL query which can contain injection points `$_graphPattern` `$_graphPatternEarly` `$_graphPatternLater` `$_sort` `$_modifiers`
 `view` | Defines the default view, either a string identifying a view defined elsewhere or an in-line view specification, equivalent to specifying a view called `default` within the `views` object
 `views` | A JSON object which maps view names (which can be requested with the `_view` parameter) to view specifications (which in turn may be identifiers or in-line), optional
 `limit` | Optional hard limit on the maximum number of results that can be returned from this endpoint
