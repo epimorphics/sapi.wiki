@@ -28,7 +28,7 @@ Name | Purpose
 `prefixes` | Optional set of prefix/URI bindings which are in addition to the global prefix set defined in the API configuration. The value of this field should be a JSON object where the field name is the prefix and the value is a string giving the URI expansion of that prefix
 `url` | URL of the endpoint, relative to base context. Not relevant/needed for programmatic endpoints
 `baseQuery` | For SPARQL-based list endpoints this is a fragment of a SPARQL query that binds `?id` to the desired matching resources
-`query` | A complete SPARQL query which can contain injection points `$_graphPattern` `$_graphPatternEarly` `$_graphPatternLater` `$_sort` `$_modifiers`
+`query` | A complete SPARQL query which can contain injection points `$_graphPattern` `$_graphPatternEarly` `$_graphPatternLater` `$_sort` `$_modifiers`. Not needed if the query is defined by the view.
 `view` | Defines the default view, either a string identifying a view defined elsewhere or an in-line view specification, equivalent to specifying a view called `default` within the `views` object
 `views` | A JSON object which maps view names (which can be requested with the `_view` parameter) to view specifications (which in turn may be identifiers or in-line), optional
 `limit` | Optional hard limit on the maximum number of results that can be returned from this endpoint
@@ -37,6 +37,8 @@ Name | Purpose
 `textSearch` | Optional setting for text search. Can be a boolean (where false means no text search on this endpoint) or a string giving the variable to search on (using when filtering on associated resources instead of the root). Requires the `SearchRequestProcessor` to be configured in order to take effect.
 `geoSearch` | Optional setting for geo search. Can be a boolean (where true defaults to a `withinBox` search of the root resource) or an object with fields `parameter` (the variable to search on, default is `id`) and `algorithm` (the geo filter algorithm to use, default is `withinBox`). Requires the `GeoRequestProcessor` to be configured to in order to take effect.
 `itemName` | Optional name for the type which can be used in documentation templates. Useful for things like rdfs:label which can come up multiple times in the same view so the documentation can say "the label of the foo" instead of the "the label of the item"
+`nestedSelect` | Set to `true` to wrap the base query in a inner select to which limit/offsets will be applied. Useful if the query can return multiple rows for the same `?id` binding.
+`nestedSelectVars` | A string or list of strings each of which is a variable name to be projected out of the nestedSelect (in addition to the default `?id`). Only needed in special cases. For example when a geo query needs return a `distance` parameter this is typically done as part of the inner select. Do not include the `?` in the name.
 
 ## View specification
 
