@@ -23,7 +23,7 @@ Typically a JAX RS resource class will inherit from `EndpointsBase` which provid
 Default handler which will describe the URI request or run a list endpoint defined by an externally configured specification with an explicit `uri`:
 
 ```
-@Path("/{path:.*}")
+@Path("/{__path:.*}")
 public class DefaultHandler extends EndpointsBase {
 
     @GET
@@ -38,6 +38,8 @@ public class DefaultHandler extends EndpointsBase {
     }
 }
 ```
+
+The strange name for the path pattern variable (`__path`) is to hide it from the parameter checks.
 
 ### Simple programmatic endpoint
 
