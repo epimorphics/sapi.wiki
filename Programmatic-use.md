@@ -61,7 +61,8 @@ For full control then the expanded version of the above method body is:
     // embelish request
     Call call = new Call(getAPI(), endpointName, request);
     QueryBuilder builder = call.getQueryBuilder();
-    // additional query preparation
+    // additional query preparation here
+    builder = call.finalizeQueryBuilder( builder );
     Query query = builder.build();
     ResultOrStream result = null;
     if (query instanceof ListQuery) {
