@@ -197,5 +197,42 @@ API parameter | Meaning | Default
 
 ## Generic config extensions
 
+It's sometimes useful add additional config settings which are not interpreted by the sapi library itself but are available for use in rendering templates. This is possible through the following structure:
+
+```
+# Additional config
+config               = com.epimorphics.appbase.core.GenericConfig
+config.lastDate = 2015
+config.firstDate = 2005
+
+api.configExtensions = $config
+```
+
 ## Geo and text search
 
+Some built in support for geo and text search is provided in the form of plug in processors.
+
+```
+# Request processors to support generic geo and start queries
+geoProc    = com.epimorphics.simpleAPI.requests.GeoRequestProcessor
+searchProc = com.epimorphics.simpleAPI.requests.SearchRequestProcessor
+searchProc.filterDistinct = true
+
+api.requestProcessors = $geoProc, $searchProc
+```
+
+[Use `api.requestProcessor` if there's only one processor to add.]
+
+The search processor looks for query parameter `search`, transforms that to a conjunctive lucene query and assumes the underlying data source has a jena text index.
+
+The geo processor looks for query parameters `lat&long&dist` or `easting&northing&dist` and injects a geospatial query. The query is handled internally using the query transformation service to allow for either direct Sparql or Jena Spatial implementations. To use this you also need to specify which transformation to use and register it as a transformer:
+
+```
+# handle transform setup
+# spatial = com.epimorphics.sparql.geo.GeoTransformByJenaSpatial
+spatial = com.epimorphics.sparql.geo.GeoTransformBySparqlFilter
+apptransforms         = com.epimorphics.simpleAPI.queryTransforms.AppTransforms
+apptransforms.include = $spatial
+```
+
+Geo and text search can also be done by injecting special case SPARQL code manually in an sapi-based application.
