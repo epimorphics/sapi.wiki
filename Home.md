@@ -21,7 +21,7 @@ Compared to dsapi it is intended for customer visible APIs, including the option
 
    * [[Query model]]
    * [[Endpoint configuration]]
-   * Appbase configuration - TODO
+   * [[Appbase configuration]]
    * [[Programmatic use]]
    * [[Velocity environment]]
 
