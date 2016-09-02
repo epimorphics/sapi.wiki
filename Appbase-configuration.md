@@ -116,7 +116,50 @@ The `AppConfig.app` param gives a search path for locating the appbase configura
 
 ## Example app.conf
 
+For the `app.conf` file itself then a typical set up is:
+
+```
+# Plugin extension for velocity library, optional
+apix                 = com.epimorphics.simpleAPI.webapi.LibAPI
+
+# Velocity engine
+velocity             = com.epimorphics.appbase.templates.VelocityRender
+velocity.templates   = {webapp}/WEB-INF/templates
+velocity.root        = /ui
+velocity.production  = true
+
+# Default prefixes
+prefixes = com.epimorphics.appbase.core.PrefixService
+prefixes.prefixFile    = {webapp}/WEB-INF/prefixes.ttl
+
+# Data source low level
+ssource              = com.epimorphics.appbase.data.impl.RemoteSparqlSource
+ssource.endpoint     = http://localhost:3030/ds/query
+
+# Wrap low level source in sapi adapater
+dsource              = com.epimorphics.simpleAPI.query.impl.SparqlDataSource
+dsource.source       = $ssource
+
+# API configuration
+api                  = com.epimorphics.simpleAPI.core.API
+api.source           = $dsource
+api.baseURI          = http://environment.data.gov.uk/flood-monitoring/
+api.documentation    = http://environment.data.gov.uk/flood-monitoring/doc/reference
+api.publisher        = Environment Agency
+api.licence          = http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+api.contextURL       = http://environment.data.gov.uk/flood-monitoring/meta/context.jsonld
+api.comment          = Status: Beta service
+api.endpointSpecDir  = {webapp}/WEB-INF/endpointSpecs
+api.maxAge           = 300
+api.version          = 0.7
+```
+
+The prefix service allows you to define a default set of prefixes that can be used in endpoint/view specifications without having to locally declare them for each endpoint.
+
+The API object takes a large (and growing) collection of configuration parameters to adapt the API behaviour.
+
 ## Configuration options
+
 
 ## Generic config extensions
 
