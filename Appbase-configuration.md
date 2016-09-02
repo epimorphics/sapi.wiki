@@ -160,6 +160,40 @@ The API object takes a large (and growing) collection of configuration parameter
 
 ## Configuration options
 
+The most critical API configuration settings are:
+
+API parameter | Meaning
+---|---
+`baseURI` | The root URI where the API will appear, which may be different from where the webapp is hosted if behind a reverse proxy or if in dev/staging.
+`source` | The data source. In principle sources other than SPARQL can be supported but in practice this is normally a SparqlDataSource
+`endpointSpecDir` | A directory from which the endpoint and view specifications will be dynamically loaded. Can be in webapp itself (use the `{webapp}` macro for this)
+
+Each API response has a metadata header which is constructed from the following API settings:
+
+API parameter | Meaning
+---|---
+`documentation` | URL for the API documentation
+`publisher` | Name or URL for the API publisher
+`licence` | URL for set of licence terms
+`contextURL` | URL for a JSONLD context file, if available
+`documentation` | URL for the API documentation
+`comment` | Additional comment text (e.g. describing the status of the API)
+`version` | Text string giving the version of the URI 
+
+Other configuration options which affect the API processing are:
+
+API parameter | Meaning | Default
+---|---|---
+`maxAge` | The maximum age (in seconds) to include in the cache control headers for each response | 60
+`showLangTag` | If false then lang-tagged literals will be output as plain strings |  false
+`showOnlyLang` | Set to a language code to filter out lang-tagged literals which have a language code other than this one |
+`fullPathsInCSVHeaders` | If set then CSV headers will show the full dotted path for returned properties | true
+api.defaultItemTemplate = genericItem.vm
+api.defaultListTemplate = genericList.vm
+api.htmlNonDefault      = true
+api.showSimpleLinks     = true
+api.itemEndpointsReturnArrays = false
+
 
 ## Generic config extensions
 
