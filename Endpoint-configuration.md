@@ -39,6 +39,7 @@ Name | Purpose
 `itemName` | Optional name for the type which can be used in documentation templates. Useful for things like rdfs:label which can come up multiple times in the same view so the documentation can say "the label of the foo" instead of the "the label of the item"
 `nestedSelect` | Set to `true` to wrap the base query in a inner select to which limit/offsets will be applied. Useful if the query can return multiple rows for the same `?id` binding.
 `nestedSelectVars` | A string or list of strings each of which is a variable name to be projected out of the nestedSelect (in addition to the default `?id`). Only needed in special cases. For example when a geo query needs return a `distance` parameter this is typically done as part of the inner select. Do not include the `?` in the name.
+`suppressID` | Set to `true` to cause CSV (or similar) serializations to omit the root resource URI. Useful for things like measurements where you typically just want to the time/value/measure not an ID for each row.
 
 ## View specification
 
@@ -61,7 +62,7 @@ Name | Meaning | Default
 `comment` | Descriptive comment for the property used in generated documentation, not needed if this is already given in a matching ontology but can be useful to explain view-specific aspects
 `nested` | Indicates that the value of this property will be a resource and defines a sub-view to be applied to that resource.
 `valueBase` | Provides a base URI that allows properties of type Resource to be filtered by localname only
-`suppressID` | If set to `false` then this value will be omitted from CSV output, useful when rendering nested objects to produce simpler CSVs
+`hide` | If set to `true` then this value will be omitted from CSV output, useful when rendering nested objects to produce simpler CSVs (legacy alias for this `suppressID` is still supported)
 
 ## Example
 
