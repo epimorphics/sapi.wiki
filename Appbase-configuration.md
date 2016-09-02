@@ -187,13 +187,13 @@ API parameter | Meaning | Default
 `maxAge` | The maximum age (in seconds) to include in the cache control headers for each response | 60
 `showLangTag` | If false then lang-tagged literals will be output as plain strings |  false
 `showOnlyLang` | Set to a language code to filter out lang-tagged literals which have a language code other than this one |
-`fullPathsInCSVHeaders` | If set then CSV headers will show the full dotted path for returned properties | true
-api.defaultItemTemplate = genericItem.vm
-api.defaultListTemplate = genericList.vm
-api.htmlNonDefault      = true
-api.showSimpleLinks     = true
-api.itemEndpointsReturnArrays = false
-
+`fullPathsInCSVHeaders` | If set then CSV headers will show the full dotted property path for the column names | true
+`defaultItemTemplate` | Name of a velocity template to use for rendering html view of items if there's no endpoint specific one given
+`defaultListTemplate` | Name of a velocity template to use for rendering html view of lists if there's no endpoint specific one given
+`htmlPreferred` | Set this to force use of html when possible and allowed by content negotation. Useful for clients like IE8 which have strage accept headers. | false
+`htmlNonDefault` | Set this to true to prefer non-html results (when acceptable to the client) even if the client might prefer HTML. Useful for APIs when customer wants JSON to come up a browser by default but also wants HMTL renders to be available (e.g. through use of `.html` suffix) | false
+`showSimpleLinks` |  By default resource values will show as json-ld compatible nested objects with an `@id` field. If this flag is set to true then in the case where the resource has no properties at all then it will render as a simple incline URI string. Mostly a hack to support porting of legacy sapi v.1 applications. | false
+`itemEndpointsReturnArrays` | If set to true then an item endpoint returns a singleton array of "items", if set to false then the item is returned directly as the value of "items", no array. Default setting (true) is to avoid breaking existing deployments but false makes more sense and useful setting. | true
 
 ## Generic config extensions
 
