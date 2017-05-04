@@ -6,6 +6,7 @@ Variable | Type | Meaning
 ---|---|---
 uri | `String` | The full requested URI
 root | `String` | The root path for the application
+url | `URLBuilder` | Requested URI in a form for convenient scripting
 {query-param} | `String` or `List<String>` | Query/path parameters from call
 context | ServletContext | Context of the call
 lib | `Lib` | Utility library
