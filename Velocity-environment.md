@@ -20,8 +20,8 @@ In the event of a clash of names the query-parameters take lower precedence that
 The `WResult` wrapper provides access to a result row as either RDF, JSON or raw Result objects.
 
 Operation | Type 
----|---|---
-`asRDF()` | `RDFNodeWrapper`|
+---|---
+`asRDF()` | `RDFNodeWrapper`
 `asJson()` | `WJSONObject`
 `asResult()` | `Result` - may be a `TreeResult` or `RDFResult`
 
